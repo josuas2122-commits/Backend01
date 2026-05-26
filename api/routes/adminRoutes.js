@@ -1,0 +1,30 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const { getContent, updateContent } = require('../controllers/contentController');
+const { getMedia, updateMedia } = require('../controllers/mediaController');
+const { getDonations, deleteDonation, clearDonations } = require('../controllers/donationController');
+const { getContacts } = require('../controllers/contactController');
+const { getPastors, updatePastors } = require('../controllers/pastorController');
+const { getTestimonials, updateTestimonials } = require('../controllers/testimonialController');
+const { getPrayers, createPrayer, updatePrayer, deletePrayer } = require('../controllers/prayerController');
+
+const router = express.Router();
+router.use(protect);
+router.get('/content', getContent);
+router.put('/content', updateContent);
+router.get('/media', getMedia);
+router.put('/media', updateMedia);
+router.get('/pastors', getPastors);
+router.put('/pastors', updatePastors);
+router.get('/testimonials', getTestimonials);
+router.put('/testimonials', updateTestimonials);
+router.get('/donations', getDonations);
+router.delete('/donations/clear', clearDonations);
+router.delete('/donations/:id', deleteDonation);
+router.get('/contacts', getContacts);
+router.get('/prayers', getPrayers);
+router.post('/prayers', createPrayer);
+router.put('/prayers/:id', updatePrayer);
+router.delete('/prayers/:id', deletePrayer);
+
+module.exports = router;
